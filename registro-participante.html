@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congreso de Tecnología 2026</title>
+    <link href="css/normalize.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1 class="titulo">Registro</h1>
+    </header>
+
+    <div class="nav-bg">
+        <nav class="navegacion-principal">
+            <a href="index.html">Inicio</a>
+            <a href="programa.html">Programa</a>
+            <a href="ponencias.html">Ponencias</a>
+            <a href="memorias.html">Memoria</a>
+            <a href="registro.html">Registro</a>
+        </nav>
+    </div>
+    <section class="formulario">
+    <h2>Registro de Participantes</h2>
+    <form action="pago-participante.html">
+        <fieldset>
+            <div class="contenedor-campos">
+                
+                <div class="campo">
+                    <label>Institución / Empresa</label>
+                    <input class="input-text" type="text" placeholder="Nombre de tu institución">
+                </div>
+
+                <div class="campo">
+                    <label>Tipo de Asistencia</label>
+                    <div class="radio-group">
+                        <input type="radio" name="asistencia" value="presencial"> Presencial
+                        <input type="radio" name="asistencia" value="virtual"> Virtual
+                    </div>
+                </div>
+            </div>
+            <input class="boton" type="submit" value="Finalizar Registro">
+        </fieldset>
+    </form>
+</section>
+    <footer class="footer">
+        <p>Todos los derechos reservados. Congreso de Tecnología 2026</p>
+    </footer>
+</body>
+</html>

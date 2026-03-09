@@ -1,0 +1,457 @@
+/*--Generales y de pagina de inicio--*/
+:root {
+    --Blanco: #ffffff;
+    --Oscuro: #212121;
+    --Primario: #FFC107;
+    --Secundario: #0097A7;
+    --gris: #757575;
+    --bg:linear-gradient(135deg, #28c392, purple);
+}   
+
+body{
+    background-color: var(--Oscuro);
+}
+
+.titulo {
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: 'Krub', sans-serif;
+    font-weight: bold;
+    padding: 0rem 0;
+    color: var(--Blanco);
+    background-color: var(--Oscuro);
+}
+
+.titulo span {
+    display: block;
+    font-size: 2rem;
+    color: var(--Secundario);
+}
+
+.nav-bg {
+    background: var(--bg);
+}
+
+.navegacion-principal {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 768px) {
+    .navegacion-principal {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.navegacion-principal a {
+    display: block;
+    text-align: center;
+    color: var(--Blanco);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 0.5rem;
+    transition: background-color 0.3s;
+    font-family: 'Krub', sans-serif;
+}
+
+.navegacion-principal a:hover {
+    background-color: var(--Primario);
+    color: var(--Oscuro);
+}
+
+.hero {
+    background-image: url(hero.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 480px;
+    position: relative;
+}
+
+.contenido-hero {
+    font-family: krub, sans-serif;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: auto;
+}
+
+.info-congreso p {
+    font-size: 1.7rem;
+    margin: 1rem 0;
+    color: var(--Blanco);
+}
+
+.ubicacion {
+    margin: 0rem 0;
+    width: 3rem;
+    height: 3rem;
+    margin-right: 1rem;
+}
+
+.boton {
+    background-color: var(--Secundario);
+    color: var(--Blanco);
+    padding: 1rem 1rem;
+    margin-top: 2rem;
+    font-size: 1rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: .5rem;
+    display: inline-block;
+    text-align: center;
+    transition: background-color .3s ease;
+}
+
+.boton:hover {
+    background-color: var(--Primario);
+}
+
+.paypal-container img {
+    width: 200px;
+    margin-top: 2rem;
+}
+
+.info{
+    font-family: 'Krub', sans-serif;
+    padding: 2rem 0;
+    text-align:center;
+    background: var(--bg);
+    color: white;
+}
+
+.subtitulo {
+    font-size: 1rem;
+    color: var(--Blanco);
+    margin-bottom: 0rem;
+}
+
+.footer {
+    background-color: var(--Oscuro);
+    color: var(--Blanco);
+    text-align: center;
+    padding: 1rem 0;
+    font-family: 'Krub', sans-serif;
+}
+
+.desc{
+    font-size: 1.6rem;
+    margin-top: 1rem;
+    font-family: 'Krub', sans-serif;
+}
+
+/*--Págia de programa--*/
+.contenedor{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.contenedor h2{
+    text-align: center;
+    font-size: 1rem;
+    font-family: 'Krub', sans-serif;
+    font-weight: bold;
+    padding: 0rem 0;
+    color: var(--Blanco);
+}
+
+.filtros{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.filtros a{ 
+    text-decoration: none;
+    color: var(--Blanco);   
+    padding: 0.5rem 0.5rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: .5rem;
+    text-align: center;
+    transition: background-color .3s ease;
+    font-family: 'Krub', sans-serif;
+}
+
+.contenedor h1{
+    text-align: center;
+    font-size: 1.7rem;
+    font-family: 'Krub', sans-serif;
+    font-weight: bold;
+    padding: 0rem 0;
+    color: var(--Secundario);
+}
+
+.grid-programa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.grid-programa div{
+    background-color: var(--Blanco);
+    padding: 1rem;
+    border-radius: 1rem;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+}
+
+.filtros a:hover {
+    background-color: var(--Primario);
+    color: var(--Oscuro);
+}
+
+/*--Págia de ponencias--*/
+.grid-ponencias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    padding: 4rem 0;
+}
+
+.ponente-card {
+    background-color: var(--Blanco);
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+    transition: transform 1s ease;
+    font-family: 'Courier New', Courier, monospace;
+    transition: transform 1s ease;
+}
+
+.ponente-card:hover {
+    transform: translateY(-10px);
+}
+
+.boton-detalle {
+    display: inline-block;
+    background-color: var(--Secundario);
+    color: var(--Blanco);
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    margin-top: 1rem;  
+    font-weight: bold;
+}
+
+.boton-detalle:hover {
+    background-color: var(--Primario);
+    color: var(--Oscuro);
+}
+
+/*--Págia de memorias--*/
+.grid-memorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    padding: 3rem 0;
+}
+
+.archivo-pdf {
+    background-color: var(--Blanco);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    font-family: 'Courier New', Courier, monospace;
+    transition: transform 1s ease;
+}
+
+.archivo-pdf:hover {
+    transform: translateY(-10px);
+}
+
+.archivo-pdf h3 {
+    margin: 0 0 1rem 0;
+    color: var(--Oscuro);
+}
+
+.archivo-pdf p {
+    font-size: 1.6rem;
+    margin: 0.5rem 0;
+    color: var(--Secundario);
+}
+
+.boton-pdf {
+    display: inline-block;
+    background-color: var(--Secundario);
+    color: var(--Blanco);
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    margin-top: 2rem;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.boton-pdf:hover {
+    background-color: var(--Primario);
+    color: var(--Oscuro);
+}
+
+/*--Págia de registro--*/
+.grid-registro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 4rem;
+    margin-top: 5rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.tarjeta-opcion {
+    background-color: var(--Blanco);
+    padding: 4rem;
+    border-radius: 1rem;
+    text-align: center;
+    transition: transform 1s ease;
+}
+
+.tarjeta-opcion:hover {
+    transform: translateY(-10px);
+}
+
+.tarjeta-opcion h3 {
+    font-size: 3rem;
+    color: var(--Secundario);
+    margin-bottom: 2rem;
+}
+
+.tarjeta-opcion p {
+    font-size: 1.8rem;
+    color: var(--Oscuro);
+    margin-bottom: 3rem;
+}
+
+/*--Registro de ponente/particpante--*/
+.radio-group{ padding: 1.7rem 0;
+     display: flex;
+      
+    }
+
+
+.formulario h2{
+    text-align: center;
+    font-size: 1.7rem;
+    font-family: 'Krub', sans-serif;
+    font-weight: bold;
+    padding: 0rem 0;
+    color: var(--Secundario);
+}
+.contenedor-campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+    gap: 2rem;
+    font-family: krub, sans-serif;
+    color: var(--Blanco);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    color: var(--Blanco);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.input-text {
+    padding: 1.2rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.campo:nth-child(4) {
+    grid-column: span 2;
+}
+
+fieldset {
+    border: none;
+    margin-bottom: 2rem;
+}
+
+/*--Págia de pagos--*/
+.pagos-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:40px;
+    flex-wrap:wrap;
+}
+
+.tarjeta-pago{
+    background:white;
+    padding:25px;
+    width:280px;
+    font-family: 'Courier New', Courier, monospace;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    text-align:center;
+    transition: transform 1s ease;
+}
+.tarjeta-pago:hover{
+    transform:translateY(-10px);
+}
+
+.precio{
+    font-size:28px;
+    color:var(--Secundario);
+    margin:10px 0;
+}
+
+.btn-pagar{
+    background:var(--Secundario);
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.btn-pagar:hover{
+    background:var(--Primario);
+}
+
+.paypal-img{
+    width:120px;
+    margin:10px 0;
+}
+
+/* Responsivo */
+
+@media (max-width:768px){
+    .pagos-container{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+
+.paypal-img{
+    width:120px;
+    margin-top:10px;
+}
+
+.titulo-pago{
+    background-color: var(--Secundario);
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: 'Krub', sans-serif;
+    font-weight: bold;
+    padding: 2rem 0;
+    color: var(--Blanco);
+}
+
+
+
+
