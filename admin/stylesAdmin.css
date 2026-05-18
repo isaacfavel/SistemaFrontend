@@ -1,0 +1,248 @@
+/* Contenedor Principal del Panel */
+body {
+    background: #2c2c2c;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Tarjetas del Panel */
+.container .card {
+    background: #2c2c2c;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+}
+
+/* Títulos dentro del Panel (No afecta al H2 del login) */
+.container h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #00bcd4;
+    text-align: left; /* Asegura que no se centre como el del login */
+}
+
+/* Tablas del Panel */
+.container table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.container th {
+    background: #007BFF;
+    color: white;
+    padding: 12px;
+}
+
+.container td {
+    padding: 10px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.container tr {
+    background: #2c2c2c;
+}
+
+.container tr:nth-child(even) {
+    background: #383838;
+}
+
+/* Enlaces de descarga/ver dentro de las tablas (No afecta a otros links) */
+.container table a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container table a:hover {
+    color: #81C784;
+}
+
+/* Bloque de Total General */
+.container .total {
+    text-align: center;
+    font-size: 22px;
+    background: #007BFF;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    color: #ffffff;
+}
+
+.usuario-menu {
+    position: relative;
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+/* Botón que muestra el usuario */
+.usuario-menu .usuario-btn {
+    cursor: pointer;
+    display: inline-block;
+    padding: 8px 15px;
+    background: #2c2c2c;
+    border-radius: 8px;
+    color: #00bcd4;
+    font-weight: bold;
+    outline: none;
+}
+
+/* Menú oculto */
+.usuario-menu .menu-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    background: #2c2c2c;
+    border-radius: 8px;
+    margin-top: 5px;
+    min-width: 150px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+/* Comportamiento del desplegable */
+.usuario-menu .usuario-btn:focus + .menu-dropdown,
+.usuario-menu:hover .menu-dropdown {
+    display: block;
+}
+
+/* Enlaces dentro del desplegable */
+.usuario-menu .menu-dropdown a {
+    display: block;
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: normal;
+    text-align: left;
+}
+
+.usuario-menu .menu-dropdown a:hover {
+    background: #007BFF;
+    color: white;
+}
+
+/* =========================================
+   PANEL ADMIN RESPONSIVO
+========================================= */
+
+/* ---------- TABLETS ---------- */
+@media (max-width: 1024px) {
+
+    body {
+        padding: 30px 15px;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .container .card {
+        padding: 18px;
+    }
+
+    .container h2 {
+        font-size: 1.6rem;
+    }
+
+    .container .total {
+        font-size: 20px;
+    }
+}
+
+
+/* ---------- TABLETS Y MOVILES ---------- */
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .container .card {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .container h2 {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+
+    /* TABLAS RESPONSIVAS */
+    .container table {
+        min-width: 700px;
+    }
+
+    .container th,
+    .container td {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    .container .total {
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    /* MENÚ USUARIO */
+    .usuario-menu {
+        text-align: center;
+    }
+
+    .usuario-menu .usuario-btn {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+    }
+
+    .usuario-menu .menu-dropdown {
+        right: 50%;
+        transform: translateX(50%);
+        width: 220px;
+    }
+}
+
+
+/* ---------- MOVILES PEQUEÑOS ---------- */
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px 5px;
+    }
+
+    .container .card {
+        padding: 12px;
+    }
+
+    .container h2 {
+        font-size: 1.2rem;
+    }
+
+    .container th,
+    .container td {
+        font-size: 0.8rem;
+        padding: 6px;
+    }
+
+    .container .total {
+        font-size: 16px;
+    }
+
+    .usuario-menu .usuario-btn {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .usuario-menu .menu-dropdown a {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+}

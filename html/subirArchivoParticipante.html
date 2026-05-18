@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congreso de Tecnología 2026</title>
+    <link href="../css/normalize.css" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1 class="titulo">Subir Comprobante Participante</h1>
+    </header>
+
+    <div class="nav-bg">
+        <nav class="navegacion-principal">
+            <a href="../index.php">Inicio</a>
+            <a href="programa.html">Programa</a>
+            <a href="ponencias.html">Ponencias</a>
+            <a href="memorias.html">Memoria</a>
+            <a href="registro.html">Registro</a>
+        </nav>
+    </div>
+    <section class="formulario">
+    <div class="pagos-container"> 
+        <div class="tarjeta-pago"> 
+            <h3>Finalizar Registro</h3>
+            <p>Sube tu archivo para validar el lugar.</p>
+            
+            <form action="../php/guardarFinalParticipante.php" method="POST" enctype="multipart/form-data">
+                <div class="campoEnv">
+                    <label style="color: var(--Oscuro); margin-bottom: 1rem; display: block;">Recibo de pago (PDF):</label>
+                    <input type="file" name="comprobante" accept=".pdf" required class="input-file-custom">
+                </div>
+                
+                <input class="btn-pagar" type="submit" value="Subir Comprobante" style="width: 100%; margin-top: 2rem;">
+            </form>
+        </div>
+    </div>
+</section>
+    <footer class="footer">
+        <p>Todos los derechos reservados. Congreso de Tecnología 2026</p>
+    </footer>
+</body>
+</html>

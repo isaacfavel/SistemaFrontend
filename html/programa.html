@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congreso de Tecnología 2026</title>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+    <link href="../css/normalize.css" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a class="usuario" href="../admin/login.html">Iniciar Sesión</a>
+    <header>
+        <h1 class="titulo">Programa</h1>
+    </header>
+
+    <div class="nav-bg">
+        <nav class="navegacion-principal">
+            <a href="../index.php">Inicio</a>
+            <a href="programa.html">Programa</a>
+            <a href="ponencias.html">Ponencias</a>
+            <a href="memorias.html">Memoria</a>
+            <a href="registro.html">Registro</a>
+        </nav>
+    </div>
+
+    <main class="contenedor">
+        <h1>Programa del Congreso</h1>
+        
+        <h2>Filtrar por:</h2>
+        <div class="filtros">
+            <a href="#" class="btn-filtro" data-filtro="todos">Todos</a>
+            <a href="#" class="btn-filtro" data-filtro="dia1">Día 1</a>
+            <a href="#" class="btn-filtro" data-filtro="dia2">Día 2</a>
+            <a href="#" class="btn-filtro" data-filtro="dia3">Día 3</a>
+            <a href="#" class="btn-filtro" data-filtro="salaA">Sala A</a>
+            <a href="#" class="btn-filtro" data-filtro="salaB">Sala B</a>
+            <a href="#" class="btn-filtro" data-filtro="salaC">Sala C</a>
+        </div>
+
+        <div class="grid-programa">
+            <div class="tarjeta-taller" data-dia="dia1" data-sala="salaA">
+                <h3>Taller de Ciberseguridad Bancaria</h3>
+                <p>Día 1 | Sala A | 10:00 AM</p>
+            </div>
+            
+            <div class="tarjeta-taller" data-dia="dia1" data-sala="salaB">
+                <h3>Introducción a Machine Learning</h3>
+                <p>Día 1 | Sala B | 12:00 PM</p>
+            </div>
+            
+            <div class="tarjeta-taller" data-dia="dia1" data-sala="salaC">
+                <h3>Infraestructura de Redes 5G</h3>
+                <p>Día 1 | Sala C | 03:00 PM</p>
+            </div>
+
+            <div class="tarjeta-taller" data-dia="dia2" data-sala="salaA">
+                <h3>Despliegue de Modelos de IA</h3>
+                <p>Día 2 | Sala A | 09:00 AM</p>
+            </div>
+
+            <div class="tarjeta-taller" data-dia="dia2" data-sala="salaB">
+                <h3>Ethical Hacking y Pentesting</h3>
+                <p>Día 2 | Sala B | 11:00 AM</p>
+            </div>
+
+            <div class="tarjeta-taller" data-dia="dia2" data-sala="salaC">
+                <h3>Automatización con Python</h3>
+                <p>Día 2 | Sala C | 04:00 PM</p>
+            </div>
+
+            <div class="tarjeta-taller" data-dia="dia3" data-sala="salaA">
+                <h3>Computación en la Nube (AWS/Azure)</h3>
+                <p>Día 3 | Sala A | 10:00 AM</p>
+            </div>
+
+            <div class="tarjeta-taller" data-dia="dia3" data-sala="salaB">
+                <h3>Blockchain y FinTech</h3>
+                <p>Día 3 | Sala B | 01:00 PM</p>
+            </div>
+
+            <div class="tarjeta-taller" data-dia="dia3" data-sala="salaC">
+                <h3>Análisis de Datos con R</h3>
+                <p>Día 3 | Sala C | 03:00 PM</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Todos los derechos reservados. Congreso de Tecnología 2026</p>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Slick Carousel -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+
+            // Inicializar carrusel
+            $('.grid-programa').slick({
+                infinite: true,
+                slidesToShow: 2,
+                slidesToScroll: 1,
+                dots: true,
+                arrows: true,
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1
+                        }
+                    }
+                ]
+            });
+
+            // --- FILTROS CORREGIDOS ---
+            $(".btn-filtro").on("click", function(e){
+                e.preventDefault();
+                let filtro = $(this).data("filtro");
+
+                // 1. Eliminar cualquier filtro previo para restaurar todos los elementos en el DOM de Slick
+                $('.grid-programa').slick('slickUnfilter');
+
+                // 2. Si el filtro no es "todos", aplicar el filtro nativo de Slick basándonos en los data-attributes
+                if(filtro !== "todos"){
+                    $('.grid-programa').slick('slickFilter', function() {
+                        // Buscamos si coincide el día o la sala dentro de la tarjeta
+                        let dia = $(this).find('.tarjeta-taller').data('dia') || $(this).data('dia');
+                        let sala = $(this).find('.tarjeta-taller').data('sala') || $(this).data('sala');
+                        
+                        return (dia === filtro || sala === filtro);
+                    });
+                }
+
+                // 3. Regresar el carrusel a la primera posición de manera segura
+                $('.grid-programa').slick('slickGoTo', 0);
+            });
+
+        });
+    </script>
+    <script src="../js/validaciones.js"></script>
+</body>
+</html>

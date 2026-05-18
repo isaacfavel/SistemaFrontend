@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagos - Congreso</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1 class="titulo-pago">
+        Pago para registro como participante
+    </h1>
+</header>
+
+<section class="pagos-container">
+
+    <div class="tarjeta-pago">
+        <h2>Participante</h2>
+        <p class="precio">$600 MXN</p>
+
+        <ul>
+            <li>Acceso al congreso</li>
+            <li>Acceso a conferencias</li>
+            <li>Material digital</li>
+        </ul>
+
+        <img src="../img/paypal.png" alt="Pagar con PayPal" class="paypal-img">
+
+        <!-- 🔥 BOTÓN PAYPAL -->
+        <div id="paypal-button-container"></div>
+
+    </div>
+
+</section>
+
+<!-- SDK de PayPal -->
+<script src="https://www.paypal.com/sdk/js?client-id=ASNEqV7qUBF4AbMPszgBooD_EazAujNcq5qObxg7wcaQpv2KJIHFvEqJxv5k-M-_KMVMhqbpfaihTE0T&currency=MXN"></script>
+
+<script>
+paypal.Buttons({
+
+    createOrder: function(data, actions) {
+        return actions.order.create({
+            purchase_units: [{
+                amount: {
+                    value: '600.00'
+                }
+            }]
+        });
+    },
+
+    onApprove: function(data, actions) {
+        return actions.order.capture().then(function(details) {
+
+            alert('Pago completado por ' + details.payer.name.given_name);
+
+            // 🔥 ENVÍA DATOS A PHP
+            fetch("../php/generarpdfparticipante.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nombre: details.payer.name.given_name,
+                    correo: details.payer.email_address,
+                    monto: '600.00'
+                })
+            })
+            .then(() => {
+                // 🔥 REDIRECCIÓN FINAL
+                window.location.href = "../php/generarpdfparticipante.php";
+            });
+
+        });
+    },
+
+    onCancel: function () {
+        alert("Pago cancelado");
+    },
+
+    onError: function (err) {
+        console.error(err);
+        alert("Ocurrió un error con el pago");
+    }
+
+}).render('#paypal-button-container');
+</script>
+
+</body>
+</html>

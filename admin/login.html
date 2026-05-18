@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Congreso de Tecnología 2026</title>
+    <link href="stylesAdmin.css" rel="stylesheet">
+        <link href="../css/normalize.css" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <div class="nav-bg">
+        <nav class="navegacion-principal">
+            <a href="../index.php">Inicio</a>
+            <a href="../html/programa.html">Programa</a>
+            <a href="../html/ponencias.html">Ponencias</a>
+            <a href="../html/memorias.html">Memoria</a>
+            <a href="../html/registro.html">Registro</a>
+            
+        </nav>
+    </div>
+</head>
+<body>
+    <header>
+        <h1 class="titulo">Congreso Internacional de <span>Tecnología 2026</span></h1>
+    </header>
+    <div class="login-box">
+    <h2>Administrador</h2>
+    <form action="loginAdmin.php" method="post">
+        <div class="contenedor-campos">
+            
+            <div class="campo">
+                <label for="usuario">Usuario:</label>
+                <input class="input-text" type="text" id="usuario" name="usuario" placeholder="Tu usuario" required>
+            </div>
+
+            <div class="campo">
+                <label for="contrasena">Contraseña:</label>
+                <input class="input-text" type="password" id="contrasena" name="contrasena" placeholder="Tu contraseña" required>
+            </div>
+            
+        </div>
+
+        <input type="submit" class="boton" value="Iniciar Sesión">
+    </form>
+</div>
+</body>
+</html>

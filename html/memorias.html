@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congreso de Tecnología 2026 - Memorias</title>
+    <link href="../css/normalize.css" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a class="usuario" href="../admin/login.html">Iniciar Sesión</a>
+    <header>
+        <h1 class="titulo">Memoria</h1>
+    </header>
+
+    <div class="nav-bg">
+        <nav class="navegacion-principal">
+            <a href="../index.php">Inicio</a>
+            <a href="programa.html">Programa</a>
+            <a href="ponencias.html">Ponencias</a>
+            <a href="memorias.html">Memoria</a>
+            <a href="registro.html">Registro</a>
+        </nav>
+    </div>
+
+    <main class="contenedor">
+        <h1>Repositorio de Memorias</h1>
+        
+        <h2>Filtrar por:</h2>
+        <div class="filtros">
+            <a href="#" class="btn-filtro" data-filtro="todas">Todas</a>
+            <a href="#" class="btn-filtro" data-filtro="2026">Edición 2026</a>
+            <a href="#" class="btn-filtro" data-filtro="2025">Edición 2025</a>
+            <a href="#" class="btn-filtro" data-filtro="banca">Banca</a>
+            <a href="#" class="btn-filtro" data-filtro="nube">Nube</a>
+        </div>
+
+        <section class="grid-memorias">
+            <div class="archivo-pdf" data-anio="2026" data-categoria="banca">
+                <h3>Innovación en Banca 2026</h3>
+                <p><strong>Autor:</strong> Dra. Elena Martínez</p>
+                <p><strong>Año:</strong> 2026</p>
+                <a href="#" class="boton-pdf">Ver PDF</a>
+            </div>
+
+            <div class="archivo-pdf" data-anio="2026" data-categoria="banca">
+                <h3>Detección de Fraudes con IA</h3>
+                <p><strong>Autor:</strong> M.C. Ricardo Anaya</p>
+                <p><strong>Año:</strong> 2026</p>
+                <a href="#" class="boton-pdf">Ver PDF</a>
+            </div>
+
+            <div class="archivo-pdf" data-anio="2025" data-categoria="banca">
+                <h3>Pasarelas de Pago Criptográficas</h3>
+                <p><strong>Autor:</strong> Ing. Alejandro Peña</p>
+                <p><strong>Año:</strong> 2025</p>
+                <a href="#" class="boton-pdf">Ver PDF</a>
+            </div>
+
+            <div class="archivo-pdf" data-anio="2026" data-categoria="nube">
+                <h3>Arquitecturas Multi-Cloud</h3>
+                <p><strong>Autor:</strong> Dra. Sofía Valdés</p>
+                <p><strong>Año:</strong> 2026</p>
+                <a href="#" class="boton-pdf">Ver PDF</a>
+            </div>
+
+            <div class="archivo-pdf" data-anio="2025" data-categoria="nube">
+                <h3>Nube y Eficiencia 2025</h3>
+                <p><strong>Autor:</strong> Ing. Carlos Ruiz</p>
+                <p><strong>Año:</strong> 2025</p>
+                <a href="#" class="boton-pdf">Ver PDF</a>
+            </div>
+
+            <div class="archivo-pdf" data-anio="2025" data-categoria="nube">
+                <h3>Optimización de Costos en AWS</h3>
+                <p><strong>Autor:</strong> M.T.I. Fernando Gómez</p>
+                <p><strong>Año:</strong> 2025</p>
+                <a href="#" class="boton-pdf">Ver PDF</a>
+            </div>
+
+            <div class="archivo-pdf" data-anio="2026" data-categoria="ciberseguridad">
+                <h3>Hardening de Servidores Críticos</h3>
+                <p><strong>Autor:</strong> Ing. Carlos Ruiz</p>
+                <p><strong>Año:</strong> 2026</p>
+                <a href="#" class="boton-pdf">Ver PDF</a>
+            </div>
+
+            <div class="archivo-pdf" data-anio="2026" data-categoria="desarrollo">
+                <h3>Modelos LLM en Entornos Locales</h3>
+                <p><strong>Autor:</strong> Dr. Gabriel Silva</p>
+                <p><strong>Año:</strong> 2026</p>
+                <a href="#" class="boton-pdf">Ver PDF</a>
+            </div>
+
+            <div class="archivo-pdf" data-anio="2025" data-categoria="ciberseguridad">
+                <h3>Análisis de Vulnerabilidades en Redes 5G</h3>
+                <p><strong>Autor:</strong> Ing. Natalia Herrera</p>
+                <p><strong>Año:</strong> 2025</p>
+                <a href="#" class="boton-pdf">Ver PDF</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Todos los derechos reservados. Congreso de Tecnología 2026</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const botonesFiltro = document.querySelectorAll(".btn-filtro");
+            const tarjetas = document.querySelectorAll(".archivo-pdf");
+
+            botonesFiltro.forEach(boton => {
+                boton.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const filtro = this.getAttribute("data-filtro");
+
+                    tarjetas.forEach(tarjeta => {
+                        const anio = tarjeta.getAttribute("data-anio");
+                        const categoria = tarjeta.getAttribute("data-categoria");
+
+                        // Si coincide, dejamos el display vacío '' para que herede el CSS original del Grid
+                        if (filtro === "todas" || anio === filtro || categoria === filtro) {
+                            tarjeta.style.display = ""; 
+                        } else {
+                            tarjeta.style.display = "none"; // Oculta la que no coincide
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <script src="../js/validaciones.js"></script>
+</body>
+</html>

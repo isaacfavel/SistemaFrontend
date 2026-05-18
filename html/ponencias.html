@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congreso de Tecnología 2026 - Ponencias</title>
+    <link href="../css/normalize.css" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a class="usuario" href="../admin/login.html">Iniciar Sesión</a>
+    <header>
+        <h1 class="titulo">Ponencias</h1>
+    </header>
+
+    <div class="nav-bg">
+        <nav class="navegacion-principal">
+            <a href="../index.php">Inicio</a>
+            <a href="programa.html">Programa</a>
+            <a href="ponencias.html">Ponencias</a>
+            <a href="memorias.html">Memoria</a>
+            <a href="registro.html">Registro</a>
+        </nav>
+    </div>
+
+    <main class="contenedor">
+        <h1 style="text-align: center; color: #008b8b;">Ponencias Destacadas</h1>
+
+        <div class="grid-ponencias">
+            <article class="ponente-card">
+                <h3>Dra. Elena Martínez</h3>
+                <p><strong>Exposición:</strong> IA y Banca Segura</p>
+                <p><strong>Hora:</strong> 10:00 AM</p>
+                <p><strong>Sala:</strong> A</p>
+                <a href="#" class="boton-detalle" 
+                   data-titulo="IA y Banca Segura - Dra. Elena Martínez" 
+                   data-resumen="En esta sesión exploraremos cómo los algoritmos de aprendizaje profundo están revolucionando la detección de fraudes bancarios en tiempo real, reduciendo las pérdidas en un 40% anual.">Ver Detalle</a>
+            </article>
+
+            <article class="ponente-card">
+                <h3>Ing. Carlos Ruiz</h3>
+                <p><strong>Exposición:</strong> Ciberseguridad</p>
+                <p><strong>Hora:</strong> 12:30 PM</p>
+                <p><strong>Sala:</strong> B</p>
+                <a href="#" class="boton-detalle" 
+                   data-titulo="Ciberseguridad Proactiva - Ing. Carlos Ruiz" 
+                   data-resumen="Una guía práctica sobre Hardening de servidores y respuesta ante incidentes para infraestructuras críticas gubernamentales.">Ver Detalle</a>
+            </article>
+
+            <article class="ponente-card">
+                <h3>Dra. Sofía Valdés</h3>
+                <p><strong>Exposición:</strong> Nube</p>
+                <p><strong>Hora:</strong> 03:00 PM</p>
+                <p><strong>Sala:</strong> C</p>
+                <a href="#" class="boton-detalle" 
+                   data-titulo="Arquitecturas en la Nube - Dra. Sofía Valdés" 
+                   data-resumen="¿Multi-cloud o Hybrid Cloud? Analizaremos las ventajas estratégicas de distribuir servicios entre AWS, Azure y Google Cloud para garantizar alta disponibilidad.">Ver Detalle</a>
+            </article>
+        </div>
+
+        <div id="modalDetalle" class="modal">
+            <div class="modal-contenido">
+                <span class="cerrar-modal">&times;</span>
+                <h2 id="modalTitulo"></h2>
+                <hr>
+                <p id="modalTexto"></p>
+                <p><strong>Ubicación:</strong> Centro de Convenciones - Sala Principal</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Todos los derechos reservados. Congreso de Tecnología 2026</p>
+    </footer>
+
+    <script>
+        // Selección de elementos
+        const modal = document.getElementById("modalDetalle");
+        const tituloModal = document.getElementById("modalTitulo");
+        const textoModal = document.getElementById("modalTexto");
+        const btnCerrar = document.querySelector(".cerrar-modal");
+
+        // Evento para abrir modal
+        document.querySelectorAll('.boton-detalle').forEach(boton => {
+            boton.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Obtener datos del botón clickeado
+                const titulo = this.getAttribute('data-titulo');
+                const resumen = this.getAttribute('data-resumen');
+
+                // Llenar el modal
+                tituloModal.innerText = titulo;
+                textoModal.innerText = resumen;
+
+                // Mostrar con efecto
+                modal.style.display = "block";
+            });
+        });
+
+        // Evento para cerrar con la X
+        btnCerrar.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Evento para cerrar si hacen click fuera del cuadro blanco
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+    <script src="../js/validaciones.js"></script>
+</body>
+</html>

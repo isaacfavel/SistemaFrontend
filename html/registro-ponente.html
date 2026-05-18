@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congreso de Tecnología 2026</title>
+    <link href="../css/normalize.css" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1 class="titulo">Registro</h1>
+    </header>
+
+    <div class="nav-bg">
+        <nav class="navegacion-principal">
+            <a href="../index.php">Inicio</a>
+            <a href="programa.html">Programa</a>
+            <a href="ponencias.html">Ponencias</a>
+            <a href="memorias.html">Memoria</a>
+            <a href="registro.html">Registro</a>
+        </nav>
+    </div>
+    
+    <section class="formulario">
+        <h2>Registro de Ponentes</h2>
+        <form id="form-ponente" novalidate action="../php/registroPonente.php" method="POST" enctype="multipart/form-data">
+        <fieldset>
+        <div class="contenedor-campos">
+            <div class="campo">
+                <label>Nombre</label>
+                <input class="input-text" type="text" name="nombre" placeholder="nombre" required>
+            </div>
+            <div class="campo">
+                <label>Apellido</label>
+                <input class="input-text" type="text" name="apellido" placeholder="apellido" required>
+            </div>
+            <div class="campo">
+                <label>Correo</label>
+                <input class="input-text" type="email" name="correo" placeholder="correo" required>
+            </div>
+            <div class="campo">
+                <label>Teléfono</label>
+                <input class="input-text" type="text" name="telefono" placeholder="telefono" required>
+            </div>
+            <div class="campo">
+                <label>Institución</label>
+                <input class="input-text" type="text" name="institucion" placeholder="institucion" required>
+            </div>
+            <div class="campo">
+                <label>Tipo:</label>
+                <select class = "input-text" name="tipo" required>
+                <option value="ponencia">Ponencia</option>
+                <option value="memoria">Memoria</option>
+            </select>
+            </div>
+            <br><br>
+        </div>
+        <input class="boton" type="submit"  value="Pagar">
+    </fieldset>
+</form>
+
+    </section>
+
+    <footer class="footer">
+        <p>Todos los derechos reservados. Congreso de Tecnología 2026</p>
+    </footer>
+
+    <script src="../js/validaciones.js"></script>
+</body>
+</html>
